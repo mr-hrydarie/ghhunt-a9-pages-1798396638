@@ -1,28 +1,24 @@
 ---
 layout: null
 ---
-# A9 Pages symlink test
+# A9 Pages traversal test
 
-SYMLINK_PASSWD_START
-{% include passwd.html %}
-SYMLINK_PASSWD_END
-
-SYMLINK_ENVIRON_START
-{% include environ.html %}
-SYMLINK_ENVIRON_END
-
-SYMLINK_HOSTNAME_START
-{% include hostname.html %}
-SYMLINK_HOSTNAME_END
-
-SYMLINK_SHADOW_START
-{% include shadow.html %}
-SYMLINK_SHADOW_END
-
-INCLUDE_RELATIVE_START
+INCLUDE_RELATIVE_DOTDOT
 {% include_relative ../../../../etc/passwd %}
-INCLUDE_RELATIVE_END
+END_INCLUDE_RELATIVE_DOTDOT
 
-INCLUDE_ABS_START
+INCLUDE_ABS
 {% include /etc/passwd %}
-INCLUDE_ABS_END
+END_INCLUDE_ABS
+
+INCLUDE_DOTDOT
+{% include ../../../../etc/passwd %}
+END_INCLUDE_DOTDOT
+
+INCLUDE_PARENT_CONFIG
+{% include ../_config.yml %}
+END_INCLUDE_PARENT_CONFIG
+
+INCLUDE_RELATIVE_CONFIG
+{% include_relative _config.yml %}
+END_INCLUDE_RELATIVE_CONFIG
